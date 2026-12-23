@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>__TITLE__ · SafeFloor (demo)</title>
+  <meta name="description" content="SafeFloor demo: AI safety monitoring on a garment factory's CCTV, with an agent that shares reports only when the factory manager approves.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">SafeFloor <span>__SHORT__</span></div>
+    <p class="persona" id="persona">You are viewing as: Factory Manager (demo persona)</p>
+  </header>
+
+  <main class="wrap">
+    <p class="demo-note"><strong>Demo with synthetic data.</strong> This factory is fictional. The CCTV clip is free stock footage used as staged demo footage: <span id="footage-credit"></span></p>
+
+    <section class="hero" aria-labelledby="factory-name">
+      <div>
+        <h1 id="factory-name">Loading factory…</h1>
+        <p id="factory-meta" class="muted"></p>
+      </div>
+      <div class="score-card">
+        <div class="score-label">Today's safety score</div>
+        <div id="safety-score" class="score">--</div>
+        <div id="score-note" class="muted small"></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2 id="camera-name">CCTV</h2>
+        <div class="video-box">
+          <video id="cctv" muted playsinline controls loop preload="metadata" aria-describedby="video-help"></video>
+          <canvas id="overlay" aria-hidden="true"></canvas>
+          <p id="video-missing" class="video-missing" hidden>The clip could not load.</p>
+        </div>
+        <p id="video-help" class="muted small">Boxes come from a YOLOv8n run done ahead of time. Red boxes are people inside a safety rule zone (orange outline).</p>
+      </div>
+
+      <div class="panel">
+        <h2>Incidents found today</h2>
+        <div class="filters">
+          <label><input type="checkbox" id="show-resolved"> Show resolved</label>
+        </div>
+        <ul id="incident-list" class="incidents"></ul>
+        <p id="action-message" class="muted small" role="status"></p>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <h2>Public safety profile</h2>
+        <p class="muted small">This is all that other companies' assistants can read without asking. Incident details need the factory manager's approval.</p>
+        <dl id="public-profile" class="facts"></dl>
+        <p id="public-notice" class="notice" hidden></p>
+      </div>
+      <div class="panel">
+        <h2>How sharing works</h2>
+        <ol class="steps">
+          <li>A buyer's assistant, such as <a id="buyer-link" href="#">NordThread Apparel's</a>, asks this site's agent for the public profile.</li>
+          <li>For the detailed report, a SafeFloor window opens on this site. The factory manager sees exactly what would be shared and picks <em>Share this report</em> or <em>Don't share</em>.</li>
+          <li>Only the report goes back: no video, no images, nothing about any worker.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the SafeFloor factory assistant</h2>
+      <p>Ask about today's safety score and incidents, or ask it to mark an incident resolved. It asks you before changing anything.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. A free option: <strong>Connect with OpenRouter</strong>. You confirm anything that cannot be undone before it happens.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap muted small">
+    SafeFloor is a student project for the Open Agentic Web Challenge. Footage: Intel IoT DevKit sample videos, CC BY 4.0. Detection: Ultralytics YOLOv8n.
+  </footer>
+</body>
+</html>

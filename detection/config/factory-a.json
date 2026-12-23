@@ -1,0 +1,6 @@
+{"video":"videos/store-aisle-detection.mp4","start":0,"length":60,"out":"detection/output/factory-a","prefix":"INC-A",
+ "start_time":"2026-12-18T09:00:00+06:00","sample_fps":4,
+ "rules":[
+  {"type":"exit_route_blocked","kind":"presence","zone":[0.58,0.35,0.80,1.0],"limit":0,"seconds":6,"severity":"high","zone_name":"Fire exit walkway (right aisle)","note":"People stood in the marked fire exit walkway for {seconds} seconds."},
+  {"type":"overcrowding","kind":"count","zone":[0.0,0.0,1.0,1.0],"limit":3,"seconds":4,"severity":"medium","zone_name":"Storage aisle","note":"Up to {most} people in an aisle marked for {limit}."}
+ ]}

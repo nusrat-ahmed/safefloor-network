@@ -1,0 +1,9 @@
+node_modules/
+out/
+detection/output/*/clip1.mp4
+*.pt
+.env
+.env.*
+.vercel/
+.DS_Store
+videos/

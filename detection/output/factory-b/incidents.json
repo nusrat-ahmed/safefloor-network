@@ -1,0 +1,35 @@
+[
+  {
+    "id": "INC-B-001",
+    "type": "restricted_zone",
+    "zone": "Machine safety zone (left of hazard tape)",
+    "time": "2026-12-18T09:00:14+06:00",
+    "videoSecond": 13.8,
+    "severity": "low",
+    "note": "A worker crossed the hazard tape into the machine zone for 14 seconds.",
+    "resolved": false,
+    "source": "YOLOv8n detection on demo footage"
+  },
+  {
+    "id": "INC-B-002",
+    "type": "restricted_zone",
+    "zone": "Machine safety zone (left of hazard tape)",
+    "time": "2026-12-18T09:00:35+06:00",
+    "videoSecond": 34.8,
+    "severity": "low",
+    "note": "A worker crossed the hazard tape into the machine zone for 6 seconds.",
+    "resolved": false,
+    "source": "YOLOv8n detection on demo footage"
+  },
+  {
+    "id": "INC-B-003",
+    "type": "restricted_zone",
+    "zone": "Machine safety zone (left of hazard tape)",
+    "time": "2026-12-18T09:00:49+06:00",
+    "videoSecond": 49.2,
+    "severity": "low",
+    "note": "A worker crossed the hazard tape into the machine zone for 3 seconds.",
+    "resolved": false,
+    "source": "YOLOv8n detection on demo footage"
+  }
+]

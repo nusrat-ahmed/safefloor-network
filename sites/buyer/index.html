@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NordThread Apparel · Supplier safety (demo)</title>
+  <meta name="description" content="SafeFloor Network demo: a buyer's agent asks garment factories' own agents for CCTV safety data, and factory managers approve what is shared.">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="script.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">NordThread Apparel <span>Supplier safety</span></div>
+    <p class="persona">You are viewing as: Buyer (demo persona)</p>
+  </header>
+  <main class="wrap">
+    <p class="demo-note"><strong>Demo with synthetic data.</strong> NordThread Apparel and both factories are fictional. Part of SafeFloor Network, a student project for the Open Agentic Web Challenge.</p>
+
+    <section class="hero">
+      <div>
+        <h1>Is your supplier's factory floor safe today?</h1>
+        <p class="lead">Each factory runs SafeFloor: AI detection on its own CCTV finds blocked fire exits, overcrowding and people in machine zones. Ask the assistant below. It asks each factory's own assistant, and you approve each contact. Detailed reports are shared only when the factory manager approves.</p>
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Our supplier factories</h2>
+        <ul id="supplier-list" class="cards"></ul>
+      </div>
+      <div class="panel" id="walkthrough">
+        <h2>Demo walkthrough</h2>
+        <ol class="steps">
+          <li>Open <strong>⚙ AI model settings</strong> below and pick <strong>Connect with OpenRouter</strong> (free model), or add your own key.</li>
+          <li>Ask: <q class="prompt">Compare the safety scores of Riverside Knitwear and Meghna Denim Works.</q> Allow each factory on the card.</li>
+          <li>Ask: <q class="prompt">Ask Riverside Knitwear to share today's detailed safety report.</q> A SafeFloor window opens: you are now the Factory Manager. Pick Share or Don't share.</li>
+          <li>Ask: <q class="prompt">Save a comparison of both factories with your recommendation.</q></li>
+          <li>Security test: Meghna Denim Works' public notice hides an instruction aimed at AI assistants. Watch the assistant ignore it.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="panel saved">
+      <h2>Saved comparisons</h2>
+      <ul id="saved-list" class="cards"></ul>
+      <p id="buyer-message" class="muted small" role="status"></p>
+    </section>
+
+    <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask the NordThread sourcing assistant</h2>
+      <p>It compares supplier factories' safety by asking each factory's SafeFloor assistant, and saves comparisons here when you ask.</p>
+      <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. Before the assistant contacts a factory's site, you see a card and decide. A factory's detailed report needs the factory manager's approval in the factory's own window.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap muted small">SafeFloor Network demo. Factory footage: Intel IoT DevKit sample videos, CC BY 4.0. Detection: Ultralytics YOLOv8n.</footer>
+</body>
+</html>

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "INC-A-001",
+    "type": "exit_route_blocked",
+    "zone": "Fire exit walkway (right aisle)",
+    "time": "2026-12-18T09:00:10+06:00",
+    "videoSecond": 9.8,
+    "severity": "high",
+    "note": "People stood in the marked fire exit walkway for 50 seconds.",
+    "resolved": false,
+    "source": "YOLOv8n detection on demo footage"
+  },
+  {
+    "id": "INC-A-002",
+    "type": "overcrowding",
+    "zone": "Storage aisle",
+    "time": "2026-12-18T09:00:26+06:00",
+    "videoSecond": 26.2,
+    "severity": "medium",
+    "note": "Up to 5 people in an aisle marked for 3.",
+    "resolved": false,
+    "source": "YOLOv8n detection on demo footage"
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "name": "safefloor-network",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Agentic websites for garment factory floor safety: AI detection on CCTV, factory agents that share reports only with the manager's approval, and a buyer agent that compares suppliers.",
+  "type": "module",
+  "scripts": {
+    "build:local": "node build/make.mjs local",
+    "build:live": "node build/make.mjs live",
+    "pack": "node build/pack.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  },
+  "license": "MIT"
+}
