@@ -1,11 +1,14 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-astryx-theme="neutral">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>NordThread Apparel · Supplier safety (demo)</title>
   <meta name="description" content="SafeFloor Network demo: a buyer's agent asks garment factories' own agents for CCTV safety data, and factory managers approve what is shared.">
+  <link rel="stylesheet" href="astryx/fonts.css">
+  <link rel="stylesheet" href="astryx/theme.css">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="brand.css">
   <script type="module" src="script.js"></script>
   <script type="module" src="site.js"></script>
 </head>
@@ -19,8 +22,15 @@
 
     <section class="hero">
       <div>
+        <p class="eyebrow">Supplier safety, powered by SafeFloor</p>
         <h1>Is your supplier's factory floor safe today?</h1>
         <p class="lead">Each factory runs SafeFloor: AI detection on its own CCTV finds blocked fire exits, overcrowding and people in machine zones. Ask the assistant below. It asks each factory's own assistant, and you approve each contact. Detailed reports are shared only when the factory manager approves.</p>
+        <ul class="chips" aria-label="How it works">
+          <li>AI on factory CCTV</li>
+          <li>Agent asks agent</li>
+          <li>You approve each contact</li>
+          <li>Manager approves reports</li>
+        </ul>
       </div>
     </section>
 
@@ -32,7 +42,7 @@
       <div class="panel" id="walkthrough">
         <h2>Demo walkthrough</h2>
         <ol class="steps">
-          <li>Open <strong>⚙ AI model settings</strong> below and pick <strong>Connect with OpenRouter</strong> (free model), or add your own key.</li>
+          <li>Open <strong>⚙ AI model settings</strong> below and add a free <strong>Google AI Studio</strong> key, or pick <strong>Connect with OpenRouter</strong>.</li>
           <li>Ask: <q class="prompt">Compare the safety scores of Riverside Knitwear and Meghna Denim Works.</q> Allow each factory on the card.</li>
           <li>Ask: <q class="prompt">Ask Riverside Knitwear to share today's detailed safety report.</q> A SafeFloor window opens: you are now the Factory Manager. Pick Share or Don't share.</li>
           <li>Ask: <q class="prompt">Save a comparison of both factories with your recommendation.</q></li>

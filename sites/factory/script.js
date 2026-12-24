@@ -130,6 +130,12 @@ class FactoryPage {
     const scoreBox = document.querySelector("#safety-score");
     scoreBox.textContent = String(score);
     scoreBox.className = `score ${score >= 85 ? "good" : score >= 70 ? "mid" : "bad"}`;
+    scoreBox.closest(".score-card")?.style.setProperty("--score", String(score));
+    const band = document.querySelector("#score-band");
+    if (band) {
+      const word = store.scoreBand();
+      band.textContent = word.charAt(0).toUpperCase() + word.slice(1);
+    }
     document.querySelector("#score-note").textContent =
       `${store.openIncidents().length} open of ${store.incidents.length} found today`;
     const buyer = document.querySelector("#buyer-link");

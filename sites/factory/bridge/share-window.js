@@ -55,10 +55,14 @@ export class ShareWindow {
   static show(state, resolve) {
     state.resolve = resolve;
     document.title = `Share safety report? · ${state.report.factory}`;
-    const sheet = document.createElement("link");
-    sheet.rel = "stylesheet";
-    sheet.href = new URL("../styles.css", import.meta.url).href;
-    document.head.append(sheet);
+    // The Astryx theme tokens apply under data-astryx-theme, then the site's own styles.
+    document.documentElement.setAttribute("data-astryx-theme", "neutral");
+    for (const file of ["../astryx/fonts.css", "../astryx/theme.css", "../styles.css", "../brand.css"]) {
+      const sheet = document.createElement("link");
+      sheet.rel = "stylesheet";
+      sheet.href = new URL(file, import.meta.url).href;
+      document.head.append(sheet);
+    }
 
     const header = document.createElement("header");
     header.className = "topbar";

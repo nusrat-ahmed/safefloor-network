@@ -1,5 +1,5 @@
-// Copy out/live/<site> to out/deploy/<site> without runtime/ and rt/ (except the patched llm.js) and video/ (served through
-// rewrites), minifying JS, CSS and JSON so the upload is small.
+// Copy out/live/<site> to out/deploy/<site> without runtime/ and rt/ (except the patched llm.js), video/ and the Astryx
+// theme.css and fonts (served through rewrites), minifying JS, CSS and JSON so the upload is small.
 import fs from "node:fs";
 import path from "node:path";
 import { transformSync } from "esbuild";
@@ -14,7 +14,15 @@ for (const site of fs.readdirSync(path.join(ROOT, "live"))) {
       const full = path.join(dir, entry.name);
       const rel = path.relative(src, full);
       if (rel === "runtime" || rel === "rt" || rel === "video" || rel.endsWith(".hocon")) continue;
+      // The Astryx theme.css and fonts come from the CDN through rewrites (see make.mjs).
+      if (rel === path.join("astryx", "theme.css") || rel === path.join("astryx", "fonts")) continue;
       if (entry.isDirectory()) { walk(full); continue; }
+      if (rel.startsWith(`astryx${path.sep}`)) {
+        // The vendored Astryx theme files (CSS and woff2 fonts) are copied as they are.
+        fs.mkdirSync(path.dirname(path.join(dst, rel)), { recursive: true });
+        fs.copyFileSync(full, path.join(dst, rel));
+        continue;
+      }
       let text = fs.readFileSync(full, "utf8");
       if (rel.endsWith(".js")) {
         text = transformSync(text, { loader: "js", format: "esm", target: "es2022", minifyWhitespace: true, minifySyntax: true, legalComments: "none", charset: "utf8" }).code;

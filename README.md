@@ -73,6 +73,7 @@ flowchart LR
 ```
 sites/buyer/          Buyer site source (HTML, CSS, page actions)
 sites/factory/        Factory site source, shared by both factories (incl. the share-window bridge)
+sites/shared/astryx/  Astryx neutral theme and Figtree font (MIT, OFL), copied into each site
 detection/            detect.py (YOLOv8n + zone rules), configs and the detection output
 build/make.mjs        Builds all three sites: data, agent networks, manifests, vercel.json
 build/pack.mjs        Minifies a build for upload
@@ -105,7 +106,11 @@ For the live build, `npm run build:live` writes the three sites with their Verce
 
 ## Tech stack
 
-JavaScript (ES modules), HTML, CSS, Python, Ultralytics YOLOv8n, ffmpeg, the agentify-website runtime (agent manifests, networks, page actions, partner calls), OpenRouter, Vercel.
+JavaScript (ES modules), HTML, CSS, Python, Ultralytics YOLOv8n, ffmpeg, the agentify-website runtime (agent manifests, networks, page actions, partner calls), the Astryx design system (theme tokens and Figtree font), OpenRouter and Google AI Studio, Vercel.
+
+### Design
+
+The three sites use [Astryx](https://github.com/meta/astryx), Meta's open-source design system. Astryx's components are React, and these sites are plain HTML and JavaScript run by the agentic runtime, so they load the Astryx neutral theme (`sites/shared/astryx/theme.css`, its design tokens for color, type, radius, shadow and motion) and build their own `styles.css` on those tokens. Each site's `brand.css` sets only its brand color and icons: navy for the buyer, green for SafeFloor.
 
 ## Credits and licenses
 
@@ -113,6 +118,7 @@ JavaScript (ES modules), HTML, CSS, Python, Ultralytics YOLOv8n, ffmpeg, the age
 - Agentic website runtime and skill: [cognizant-ai-labs/agentic-web](https://github.com/cognizant-ai-labs/agentic-web), Apache-2.0.
 - CCTV footage: [Intel IoT DevKit sample videos](https://github.com/intel-iot-devkit/sample-videos), CC BY 4.0. It shows a shop aisle and a workshop, used as staged demo footage.
 - Detection: [Ultralytics YOLOv8n](https://github.com/ultralytics/ultralytics), AGPL-3.0 (run offline, not included here).
+- Design tokens and theme: [Astryx](https://github.com/meta/astryx) by Meta, MIT. Font: Figtree, SIL Open Font License 1.1.
 
 Details are in [NOTICE.md](NOTICE.md).
 

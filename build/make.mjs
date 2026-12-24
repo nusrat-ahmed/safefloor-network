@@ -100,6 +100,9 @@ function manifest({ brand, net, front, description, samples, peers, agentTools, 
 }
 
 const RUNTIME_CDN = "https://cdn.jsdelivr.net/gh/cognizant-ai-labs/agentic-web@0cd82ff6903be79df42efb6abe1b42741f71594b/skills/agentify-website/runtime";
+// The Astryx neutral theme (Meta's open-source Astryx design system, MIT), the same files as
+// sites/shared/astryx, served from the npm package on the public CDN.
+const ASTRYX_CDN = "https://cdn.jsdelivr.net/npm/@astryxdesign/theme-neutral@0.7.34";
 const VIDEO_CDN = "https://cdn.jsdelivr.net/gh/intel-iot-devkit/sample-videos@57978890822836f2b4743852f04f62fc511757e4";
 
 // Live: the runtime is the official skill runtime, unchanged, and the clips are the
@@ -113,6 +116,8 @@ function vercelJson(net, video) {
     // The page loads the runtime from /rt/ (a fresh path, so browsers that cached the old
     // runtime/llm.js pick up the patched one). Files on the site, such as rt/llm.js, win over rewrites.
     { source: "/rt/:path*", destination: `${RUNTIME_CDN}/:path*` },
+    { source: "/astryx/theme.css", destination: `${ASTRYX_CDN}/dist/theme.css` },
+    { source: "/astryx/fonts/:file", destination: `${ASTRYX_CDN}/fonts/:file` },
     ...(video ? [{ source: "/video/clip1.mp4", destination: `${VIDEO_CDN}/${video}` }] : []),
   ] : [];
   return {
@@ -139,6 +144,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 for (const f of FACTORIES) {
   const dir = path.join(OUT, `factory-${f.key}`);
   fs.cpSync(path.join(ROOT, "sites/factory"), dir, { recursive: true });
+  fs.cpSync(path.join(ROOT, "sites/shared/astryx"), path.join(dir, "astryx"), { recursive: true });
   fs.cpSync(path.join(SKILL, "runtime"), path.join(dir, "runtime"), { recursive: true });
   fs.cpSync(path.join(SKILL, "runtime"), path.join(dir, "rt"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "runtime-patch/llm.js"), path.join(dir, "runtime/llm.js"));
@@ -231,6 +237,7 @@ How to work:
 {
   const dir = path.join(OUT, "buyer");
   fs.cpSync(path.join(ROOT, "sites/buyer"), dir, { recursive: true });
+  fs.cpSync(path.join(ROOT, "sites/shared/astryx"), path.join(dir, "astryx"), { recursive: true });
   fs.cpSync(path.join(SKILL, "runtime"), path.join(dir, "runtime"), { recursive: true });
   fs.cpSync(path.join(SKILL, "runtime"), path.join(dir, "rt"), { recursive: true });
   fs.copyFileSync(path.join(ROOT, "runtime-patch/llm.js"), path.join(dir, "runtime/llm.js"));
