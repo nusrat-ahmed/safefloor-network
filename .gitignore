@@ -7,3 +7,6 @@ detection/output/*/clip1.mp4
 .vercel/
 .DS_Store
 videos/
+*.pem
+*.key
+secrets*
